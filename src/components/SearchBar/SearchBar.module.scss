@@ -1,0 +1,48 @@
+@use "../../styles/scss/variables" as *;
+
+.searchBar {
+    max-width: $max-width;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.searchForm {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+}
+
+.searchInput, .searchSelect{
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid $color-border;
+
+    &:focus {
+        border-color: $color-primary;
+        outline: none;
+    }
+}
+
+.searchSelect{
+    &:hover {
+        cursor: pointer;
+    }
+}
+
+.error {
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    color: $color-accent;
+    font-size: 12px;
+}
+
+.fileInput {
+    display: none;
+}

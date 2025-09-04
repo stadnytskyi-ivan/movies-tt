@@ -1,0 +1,18 @@
+@use "../../../styles/scss/variables" as *;
+
+.box {
+    background-color: $color-white;
+    border-radius: 16px;
+    box-shadow: $shadow-base;
+    padding: 24px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.hoverable {
+    cursor: pointer;
+}
+
+.hoverable:hover {
+    box-shadow: $shadow-hover;
+    transform: translateY(-2px);
+}

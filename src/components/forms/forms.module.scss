@@ -1,0 +1,62 @@
+@use "../../styles/scss/variables" as *;
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.inputContainer {
+    position: relative;
+}
+
+.labelContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid $color-border;
+
+    &:focus {
+        border-color: $color-primary;
+        outline: none;
+    }
+}
+
+.error {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    color: $color-accent;
+    font-size: 12px;
+}
+
+.addMovieForm {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.addButton {
+    width: fit-content;
+    align-self: center;
+}
+
+.actorsContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px
+}
+
+.movieFormError{
+    bottom: -30px;
+}

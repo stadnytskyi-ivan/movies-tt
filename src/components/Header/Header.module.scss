@@ -1,0 +1,25 @@
+@use "../../styles/scss/variables" as *;
+
+.header {
+    width: 100%;
+    margin-bottom: 20px;
+    position: sticky;
+    background-color: $color-white;
+    top: 0;
+    box-shadow: $shadow-base;
+    z-index: 10;
+}
+
+.headerContainer {
+    position: relative;
+    max-width: $max-width;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}

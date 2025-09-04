@@ -1,0 +1,17 @@
+@use "../../../styles/scss/variables" as *;
+
+.backButton {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    color: $color-primary;
+    cursor: pointer;
+    padding: 0;
+    font-size: 16px;
+    transition: color 0.3s;
+
+    &:hover {
+        color: $color-primary-hover;
+    }
+}

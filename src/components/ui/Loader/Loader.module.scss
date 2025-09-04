@@ -1,0 +1,20 @@
+@use "../../../styles/scss/variables" as *;
+
+.spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    stroke: $color-primary;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
