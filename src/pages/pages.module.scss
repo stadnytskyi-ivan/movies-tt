@@ -16,3 +16,10 @@
 .moviesPage {
     height: 100%;
 }
+
+.notFoundPage {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}

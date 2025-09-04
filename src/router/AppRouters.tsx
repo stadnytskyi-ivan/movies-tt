@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { LoginPage } from '../pages/LoginPage'
 import { RegisterPage } from '../pages/RegisterPage'
 import { ProtectedRoute } from './ProtectedRoute'
@@ -48,6 +48,16 @@ export const AppRouters = () => (
                     <ProtectedRoute>
                         <AddMoviePage />
                     </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/"
+                element={
+                    localStorage.getItem("authToken") ? (
+                        <Navigate to="/movies" replace />
+                    ) : (
+                        <Navigate to="/login" replace />
+                    )
                 }
             />
             <Route path="*" element={<NotFoundPage />} />
