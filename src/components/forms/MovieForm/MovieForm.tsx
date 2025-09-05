@@ -12,7 +12,7 @@ import { useState } from "react";
 import clsx from "clsx";
 
 export const movieSchema = z.object({
-    title: z.string().trim().min(3, "Title must be at least 3 characters"),
+    title: z.string().trim().min(2, "Title must be at least 2 characters"),
     year: z
         .number("Year must be a number")
         .min(1888, "Year must be after 1888 (first movie)")
@@ -22,7 +22,12 @@ export const movieSchema = z.object({
     }),
     actors: z.array(
         z.object({
-            name: z.string().trim().min(3, { message: "Actor name must be at least 3 characters" })
+            name: z.string()
+                .trim()
+                .min(3, { message: "Actor name must be at least 3 characters" })
+                .regex(/^(?!.*([ '\-.,])\1)[\p{L}\p{M}'\-., ]+\.?$/u, {
+                    message: "Allowed letters, spaces, and - ' . , (no repeated symbols)",
+                }),
         })
     ),
 });
@@ -83,6 +88,10 @@ export const MovieForm = ({
                     toast.success("Movie was successfully added");
                     navigate(-1);
                 } else {
+                    if (response.data.error && response.data.error.code === "MOVIE_EXISTS") {
+                        toast.error("The movie with this title already exists");
+                        return;
+                    }
                     toast.error("Failed to add the movie");
                 }
             }
